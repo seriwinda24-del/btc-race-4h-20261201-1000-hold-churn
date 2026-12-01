@@ -25,7 +25,10 @@ const MIN_BARS_BEFORE_ENTRY = 24;
 const SELL_BP = 20; // sell a slice after this rise above the reference
 const REBUY_BP = 25; // rebuy a slice after this pullback from its sell price
 const STOP_BP = 250; // catastrophic stop from entry / trailing from peak
-const SLICE_USDC = 100; // dollars per churn slice (the minimum notional)
+const SLICE_USDC = 105; // dollars per churn slice: $105, not $100, so one slice's
+// proceeds after fees (~$104.90) still clear the $100 minimum notional and
+// a lone slice can always be rebought; a $100 slice strands the bot with
+// ~$99.85 cash and the churn stalls after the first rebuy
 const MAX_OUT_USDC = 400; // most dollars churned out at once
 const ENTRY_USDC = 1000; // dollars to invest on entry (all of the start)
 const MIN_HELD_AFTER_SLICE_USDC = 100; // keep at least this held past a slice
